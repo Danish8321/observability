@@ -1,4 +1,4 @@
-Status: open
+Status: closed — 2026-12-12 (ADR-0040)
 
 # Panel 4.5 reads zero during exactly the outage it exists to show
 
@@ -64,3 +64,17 @@ ships.
 Worth stating in `deploy/README.md` alongside the four metric names already
 listed there: `send_failed` is not the failure signal it reads as.
 
+
+## Resolution — 2026-12-12
+
+Closed by ADR-0040, which builds the fix as an alert rather than a panel.
+"Export stalled" (`deploy/grafana/provisioning/alerting/rules.yaml`) fires when
+an exporter holds queued data and has sent nothing for 5 min. That is the
+queue-held, sent-flat condition this ticket specified. `e2e-alerting.sh:36`
+points the Loki exporter at a host that does not resolve. That is a connection
+error, retried under the shipped `retry_on_failure`, so this is the retrying
+case "Verification required" asked for. The script asserts the email, and it
+passed on 2026-12-12 after ADR-0043 changed the collector config. `deploy/README.md`
+carries the `send_failed` warning, and `docs/diagnostic-queries.md` 4.5 now
+points at the queue condition instead of the counter. No dashboard JSON lives
+in this repo; Grafana is Infra's, and the panel there reads with those notes.

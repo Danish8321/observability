@@ -74,8 +74,8 @@ perfect health while dead — Rev 3 **I3.8**, **I3.9**.
 | 4.1 | **Coverage** — services reporting ÷ services expected, where *expected* is the PR-gated service register ([ADR-0021](./adr/0021-service-register-is-the-coverage-denominator.md)) | Rev 3 **I4.6** SLI, target 100%. Detects a fail-closed agent service that was never enumerated ([ADR-0009](./adr/0009-governing-agent-instrumented-services.md)) and an idle-timed-out application pool |
 | 4.2 | **Freshness** — ingress to queryable, p95 | Rev 3 **I4.6** SLI, target < 60s. "30 seconds behind" and "20 minutes behind" are different incidents |
 | 4.3 | Spans received per second, spans dropped | |
-| 4.4 | Collector queue depth and queue age | Rising queue age is the early warning |
-| 4.5 | Export failure rate | |
+| 4.4 | Collector queue depth and queue age | Rising queue age is the early warning. No age metric exists; until one does, depth held non-zero while sent is flat is the stuck-queue signal, shared with 4.5 |
+| 4.5 | Export failure rate | Not the failure counter: with retry on, a failing export never resolves and `send_failed` stays absent. The outage is 4.4's queue held non-zero while sent is flat, the condition the "Export stalled" alert reads ([ADR-0040](./adr/0040-alerting-as-code-by-email.md)) |
 | 4.6 | Collector memory, ingestion rate, disk usage | |
 | 4.7 | Query latency | |
 | 4.8 | Backup status, and age of last **restored** backup | Rev 3 **I3.7** — untested backup is not backup |

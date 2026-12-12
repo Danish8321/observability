@@ -220,7 +220,7 @@ perfect health while dead — Rev 3 **I3.8**, **I3.9**.
 | 4.2 | Freshness, ingress to queryable p95 | synthetic probe | ❌ |
 | 4.3 | Spans received / dropped | `otelcol_receiver_accepted_spans_total` | ✅ |
 | 4.4 | Queue depth and queue age | `otelcol_exporter_queue_size` | ⚠️ depth only, no age metric |
-| 4.5 | Export failure rate | `otelcol_exporter_send_failed_spans_total` | ✅ |
+| 4.5 | Export failure rate | `otelcol_exporter_queue_size` held while `otelcol_exporter_sent_*` is flat | ✅ the "Export stalled" alert |
 | 4.6 | Collector memory, ingestion, disk | `otelcol_process_memory_rss_bytes` | ⚠️ no disk metric exists |
 | 4.7 | Query latency | the stores' own telemetry | ❌ nothing scrapes it |
 | 4.8 | Backup status, age of last **restored** backup | nothing | ❌ |
@@ -256,7 +256,9 @@ resolves — it retries with backoff indefinitely, and the sent/failed series do
 not appear at all. Verified on a running collector, both ways. Read 4.5 with 4.4:
 the queue rising while `sent` is flat is the outage, and the gap between
 `otelcol_receiver_accepted_spans_total` and sent is the most direct statement of
-it. Detail in `.scratch/dashboard-buildout/issues/07`.
+it. That condition is the "Export stalled" alert
+([ADR-0040](../adr/0040-alerting-as-code-by-email.md)). Detail in
+`.scratch/dashboard-buildout/issues/07`.
 
 **Scrape targets say when they die.** `up` is synthesised per target — 1
 reachable, 0 not — and is not subject to `metric_relabel_configs`, so it

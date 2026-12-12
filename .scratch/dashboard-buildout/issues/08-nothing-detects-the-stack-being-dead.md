@@ -1,4 +1,4 @@
-Status: open
+Status: blocked — parts 2 and 3 done (ADR-0040); part 1, the outside observer, is Infra's (deploy/HANDOFF.md)
 
 # Nothing detects the stack being dead, and the self-scrape cannot
 
@@ -85,3 +85,18 @@ those is a case where a panel shows a healthy-looking value while the thing it
 describes is broken. They are the same class of failure at three scales, and a
 working dead man's switch is the backstop under all three.
 
+
+## Progress — 2026-12-12
+
+- **Part 2, done (ADR-0040).** "Broker metrics missing" fires on
+  `up{job="nats"}` at 0, and "Collector not reporting" fires on
+  `absent_over_time(up{job="otelcol"})`. Those are the only two scrape jobs.
+  `e2e-alerting.sh` stops `nats-exporter` and then the collector, and asserts
+  both emails. That is the 0 case this ticket asked to see proven. A scrape job
+  added later needs its own rule; nothing covers it for free.
+- **Part 3, named.** `docs/diagnostic-queries.md` 4.11 lists the four states.
+  "Applications stopped emitting" waits on the service register (D11).
+- **Part 1, Infra's.** "Alerting heartbeat" emails daily. Watching for that
+  email to stop is in `deploy/HANDOFF.md`, "A watcher for the heartbeat". Until
+  Infra chooses an observer, Grafana being down shows only as a missing email.
+  This is the part that closes the ticket.
