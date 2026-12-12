@@ -178,14 +178,17 @@ At the collector, on every log record from every service, governed or not
 (ADR-0043). A field's value, or any part of a string body, shaped like one of
 these becomes `[redacted]`; the field itself is kept:
 
-- a card number: 13–19 digits, with optional single spaces or hyphens between;
+- a card number: 13–19 digits starting with 2–9, with optional single spaces or
+  hyphens between;
 - an IBAN: two capital letters, two digits, then 11–30 letters or digits,
   optionally in groups of four;
 - a JWT: `eyJ….eyJ….…`;
 - an email address.
 
-Shapes, not meaning. A 13-digit-or-longer number is redacted whatever it is,
-including a millisecond timestamp; a name, an address or a national ID passes.
+Shapes, not meaning. Card numbers start with neither 0 nor (bar UATP airline
+cards, which pass) 1, so an all-zero span ID and a millisecond timestamp pass
+until 2033. Any other 13-digit-or-longer number is redacted whatever it is,
+such as `20261119100000`; a name, an address or a national ID passes.
 Collector only: no regex on a request path (ADR-0003). One pattern serves
 attribute values and bodies, and `contract.sh` checks the two copies are equal
 and runs them against the samples a change must not break.

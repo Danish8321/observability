@@ -387,6 +387,10 @@ public sealed class CollectorAllowlistContractTests
     [InlineData("4111 1111 1111 1111")]
     [InlineData("card 4111-1111-1111-1111 declined")]
     [InlineData("378282246310005")]
+    [InlineData("2223000048400011")]
+    [InlineData("5555555555554444")]
+    [InlineData("6011111111111117")]
+    [InlineData("9999 8888 7777 6666")]
     [InlineData("DK5000400440116243")]
     [InlineData("DK50 0040 0440 1162 43")]
     [InlineData("GB82 WEST 1234 5698 7654 32")]
@@ -405,6 +409,8 @@ public sealed class CollectorAllowlistContractTests
     [InlineData("kyc.applications.submitted")]
     [InlineData("Balance read for {AccountId}")]
     [InlineData("4bf92f3577b34da6a3ce929d0e0e4736")]
+    [InlineData("0000000000000000")]
+    [InlineData("1732075378000")]
     public void An_ordinary_value_is_left_alone(string value)
     {
         Assert.DoesNotMatch(CollectorValuePattern(), value);

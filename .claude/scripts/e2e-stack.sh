@@ -84,6 +84,8 @@ send logs '{"resourceLogs":[{"resource":'"$open_resource"',"scopeLogs":[{"logRec
   "attributes":[
     {"key":"AccountId","value":{"stringValue":"acct-'"$RUN"'"}},
     {"key":"Detail","value":{"stringValue":"card 4111 1111 1111 1111"}},
+    {"key":"ParentId","value":{"stringValue":"0000000000000000"}},
+    {"key":"SentAt","value":{"stringValue":"1732075378000"}},
     {"key":"Password","value":{"stringValue":"'"$CANARY"'-pw"}}]}]}]}]}'
 
 send metrics '{"resourceMetrics":[{"resource":'"$resource"',"scopeMetrics":[{"metrics":[{
@@ -145,6 +147,13 @@ if open="$(poll Loki "http://localhost:3100/loki/api/v1/query_range?start=$start
         *"[redacted]"*) echo "  ok      redacted email and card values before Loki" ;;
         *) echo "  FAILED  missing the [redacted] values" >&2; failed=1 ;;
     esac
+    # Card numbers start with neither 0 nor 1, so these pass (ADR-0043).
+    for kept in '"ParentId":"0000000000000000"' '"SentAt":"1732075378000"'; do
+        case "$open" in
+            *"$kept"*) echo "  ok      kept    $kept" ;;
+            *) echo "  FAILED  redacted $kept" >&2; failed=1 ;;
+        esac
+    done
 else
     failed=1
 fi

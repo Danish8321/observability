@@ -194,4 +194,5 @@ domain exception log. That check was a manual Loki query; no script asserts
 on circle.
 
 One false positive: Serilog's `ParentId` on a root span is
-`0000000000000000`, which the card-number pattern redacts.
+`0000000000000000`, which the card-number pattern redacts. Corrected in
+issue 05.
